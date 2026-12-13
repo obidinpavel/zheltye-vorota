@@ -178,12 +178,14 @@ a { color: inherit; }
 }
 
 .about .lead {
-  font-size: 1.25rem;
-  font-weight: 500;
-  margin: 0 0 12px;
+  font-size: clamp(1.375rem, 2.3vw, 1.55rem);
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 14px;
 }
 
-.about p { margin: 0 0 14px; }
+.about p { margin: 0 0 14px; font-size: 1.0625rem; }
 
 .chips {
   list-style: none;

@@ -21,8 +21,11 @@
         el.setAttribute("href", "tel:" + p.tel);
       });
       var mCall = $(".m-call");
-      if (mCall && cfg.phones[0]) {
-        mCall.setAttribute("href", "tel:" + cfg.phones[0].tel);
+      if (mCall) {
+        var mp = cfg.phones.filter(function (p) { return p.mobile; })[0] ||
+                 cfg.phones.filter(function (p) { return (p.tel || "").indexOf("+79") === 0; })[0] ||
+                 cfg.phones[0];
+        if (mp) mCall.setAttribute("href", "tel:" + mp.tel);
       }
     }
 

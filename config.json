@@ -1,7 +1,7 @@
 {
   "phones": [
     { "label": "8 (4752) 72-25-92", "tel": "+74752722592" },
-    { "label": "8 (915) 666-33-46", "tel": "+79156663346" }
+    { "label": "8 (915) 666-33-46", "tel": "+79156663346", "mobile": true }
   ],
   "email": "obidin.pavel@yandex.ru",
   "price": {
