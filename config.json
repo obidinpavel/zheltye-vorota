@@ -1,0 +1,25 @@
+{
+  "phones": [
+    { "label": "8 (4752) 72-25-92", "tel": "+74752722592" },
+    { "label": "8 (915) 666-33-46", "tel": "+79156663346" }
+  ],
+  "email": "obidin.pavel@yandex.ru",
+  "price": {
+    "url": "https://docs.yandex.ru/docs/view?url=ya-disk-public%3A%2F%2F5UYcByUA0h31XN5T%2FfskXdSUPnuddFXgvVQzf9E2iU81FV9nVHBvVk4c9x%2BqdAy4q%2FJ6bpmRyOJonT3VoXnDag%3D%3D%3A%2F%D0%BF%D1%80%D0%B0%D0%B9%D1%81.pdf&name=%D0%BF%D1%80%D0%B0%D0%B9%D1%81.pdf&nosw=1",
+    "date": "13.11.2026"
+  },
+  "hours": [
+    { "days": "Пн–Пт", "time": "7:30–15:00" },
+    { "days": "Сб", "time": "7:30–13:00" },
+    { "days": "Вс", "time": "выходной" }
+  ],
+  "schedule": [
+    { "days": [1, 2, 3, 4, 5], "open": "07:30", "close": "15:00" },
+    { "days": [6], "open": "07:30", "close": "13:00" }
+  ],
+  "map": {
+    "lat": 52.73156,
+    "lon": 41.41851,
+    "query": "Тамбов, Ипподромная улица, 4Б"
+  }
+}
