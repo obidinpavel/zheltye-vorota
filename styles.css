@@ -96,7 +96,7 @@ a { color: inherit; }
   margin: 0;
   font-family: "Unbounded", "Golos Text", sans-serif;
   font-weight: 600;
-  color: var(--yellow);
+  color: #fff;
   text-transform: uppercase;
   letter-spacing: 0.22em;
   font-size: clamp(1.3rem, 3.4vw, 2.2rem);
@@ -109,8 +109,8 @@ a { color: inherit; }
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.02em;
-  color: #fff;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+  color: var(--yellow);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
 }
 
 .hero-meta {
@@ -308,13 +308,6 @@ a { color: inherit; }
 #map-load:focus-visible {
   outline: 3px solid var(--orange);
   outline-offset: 3px;
-}
-
-.price-note {
-  margin: 10px 0 0;
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--muted);
 }
 
 .email-line { margin: 16px 0 0; text-align: center; }
@@ -611,13 +604,12 @@ a { color: inherit; }
 
 /* ---------- Анимации ---------- */
 
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-
-.reveal.is-visible { opacity: 1; transform: none; }
+/* Блоки появляются при прокрутке. Скрыты они только когда на странице стоит
+   класс js (его добавляет скрипт в <head>): если скрипт не загрузился или его
+   заблокировали, весь текст на странице всё равно остаётся видимым. */
+.reveal { transition: opacity 0.5s ease, transform 0.5s ease; }
+html.js .reveal { opacity: 0; transform: translateY(18px); }
+html.js .reveal.is-visible, .reveal.is-visible { opacity: 1; transform: none; }
 
 .hero-inner > * {
   animation: rise 0.55s ease both;
@@ -642,5 +634,5 @@ a { color: inherit; }
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-  .reveal { opacity: 1; transform: none; }
+  .reveal, html.js .reveal { opacity: 1; transform: none; }
 }

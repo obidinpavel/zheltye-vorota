@@ -41,7 +41,6 @@
         var a = $(sel);
         if (a) a.setAttribute("href", cfg.price.url);
       });
-      if (cfg.price.date) $("#price-date").textContent = cfg.price.date;
     }
 
     if (cfg.hours && cfg.hours.length) {
@@ -127,6 +126,20 @@
       });
     }, { rootMargin: "0px 0px -40px 0px" });
     items.forEach(function (n) { io.observe(n); });
+
+    // Страховка: блок мог оказаться уже пройденным прокруткой (страница
+    // открылась не с начала или прокрутка перепрыгнула через него) — показываем.
+    function revealPassed() {
+      items.forEach(function (n) {
+        if (!n.classList.contains("is-visible") && n.getBoundingClientRect().top < window.innerHeight) {
+          n.classList.add("is-visible");
+          io.unobserve(n);
+        }
+      });
+    }
+    window.addEventListener("scroll", revealPassed, { passive: true });
+    window.addEventListener("load", revealPassed);
+    revealPassed();
   }
 
   function initYear() {
